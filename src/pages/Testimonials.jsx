@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/pages.css";
 import "../styles/testimonial.css";
 
@@ -64,6 +65,7 @@ const testimonials = [
 function Testimonials() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const navigate = useNavigate();
 
   // Auto-rotate testimonials
   useEffect(() => {
@@ -227,8 +229,8 @@ function Testimonials() {
           <h2>Ready to Share Your Story?</h2>
           <p>Join our growing family of satisfied customers</p>
           <div className="cta-buttons">
-            <button className="btn-primary">Browse Inventory</button>
-            <button className="btn-secondary">Write a Review</button>
+            <button className="btn-primary" onClick={() => navigate("/models")}>Browse Inventory</button>
+            <button className="btn-secondary" onClick={() => window.location.href = "mailto:info@carshop.com"}>Write a Review</button>
           </div>
         </div>
       </section>
